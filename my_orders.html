@@ -1,0 +1,106 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Vikas Shopping Store</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+            background:#f1f3f6;
+        }
+
+        .container{
+            max-width:900px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            color:#2874f0;
+            margin-bottom:30px;
+        }
+
+        .order-card{
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:0 2px 8px rgba(0,0,0,.1);
+        }
+
+        .status{
+            color:green;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 18px;
+            background:#2874f0;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+        }
+
+        .empty{
+            text-align:center;
+            font-size:22px;
+            color:#555;
+            margin-top:50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <span class="status">{{ order.status }}</span>
+
+    {% for order in orders %}
+
+        <div class="order-card">
+
+            <h2>Order #{{ order.id }}</h2>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ order.total_amount }}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.created_at }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status">Confirmed ✅</span>
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            😔 You have not placed any orders yet.
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'home' %}" class="btn">
+        🏠 Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>
+

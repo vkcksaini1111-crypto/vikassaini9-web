@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1>🛒 My Shopping Cart</h1>
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+
+    {% if item.product.image %}
+        <img src="{{ item.product.image.url }}"
+             alt="{{ item.product.name }}"
+             class="cart-image">
+    {% endif %}
+
+    <div>
+        <h3>{{ item.product.name }}</h3>
+
+        <p><strong>Price:</strong> ₹{{ item.product.price }}</p>
+
+        <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+
+        <div class="cart-buttons">
+            <a href="{% url 'increase_cart' item.id %}">
+                <button type="button">➕</button>
+            </a>
+
+            <a href="{% url 'remove_cart' item.id %}">
+                <button type="button">➖</button>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% empty %}
+
+<h2>Your cart is empty 🛒</h2>
+
+{% endfor %}
+
+<hr>
+
+<h2 class="total">Total: ₹{{ total }}</h2>
+
+<a href="{% url 'checkout' %}">
+    <button type="button">✅ Proceed to Checkout</button>
+</a>
+
+<a href="/">
+    <button type="button">⬅ Continue Shopping</button>
+</a>
+
+</body>
+</html>

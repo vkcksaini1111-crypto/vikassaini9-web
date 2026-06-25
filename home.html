@@ -1,0 +1,142 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikas Shopping Store</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+
+    <h2>🛒 Vikas Shopping Store</h2>
+
+    <!-- Search + Category + Sort -->
+    <form method="GET" action="{% url 'home' %}" class="search-filter">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="🔍 Search Products"
+            value="{{ request.GET.q }}"
+        >
+
+        <select name="category">
+          <option value="">All Categories</option>
+          <option value="Mobile" {% if request.GET.category == "Mobile" %}selected{% endif %}>📱 Mobile</option>
+          <option value="Laptop" {% if request.GET.category == "Laptop" %}selected{% endif %}>💻 Laptop</option>
+          <option value="Shoes" {% if request.GET.category == "Shoes" %}selected{% endif %}>👟 Shoes</option>
+          <option value="Jeans" {% if request.GET.category == "Jeans" %}selected{% endif %}>👖 Jeans</option>
+          <option value="Jackets" {% if request.GET.category == "Jackets" %}selected{% endif %}>🧥 Jackets</option>
+          <option value="T-Shirts" {% if request.GET.category == "T-Shirts" %}selected{% endif %}>👕 T-Shirts</option>
+          <option value="Smart Watch" {% if request.GET.category == "Smart Watch" %}selected{% endif %}>⌚ Smart Watch</option>
+          <option value="Speaker" {% if request.GET.category == "Speaker" %}selected{% endif %}>🔊 Speaker</option>
+          <option value="Charger" {% if request.GET.category == "Charger" %}selected{% endif %}>🔌 Charger</option>
+        </select>
+        </select>
+
+        <select name="sort">
+            <option value="">Sort By</option>
+            <option value="low">💰 Price: Low to High</option>
+            <option value="high">💰 Price: High to Low</option>
+        </select>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">🏠 Home</a> |
+        <a href="{% url 'cart' %}">🛒 Cart</a> |
+        <a href="{% url 'my_orders' %}">📦 My Orders</a> |
+        <a href="{% url 'wishlist' %}">❤️ Wishlist</a> |
+
+        {% if user.is_authenticated %}
+            Hello {{ user.username }} |
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a> |
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+
+</header>
+
+<hr>
+
+<h2>Shop by Category</h2>
+
+<div class="categories">
+    <a href="{% url 'home' %}">All</a>
+    <a href="/?category=Mobile">Mobile</a>
+    <a href="/?category=Laptop">Laptop</a>
+    <a href="/?category=Shoes">Shoes</a>
+    <a href="/?category=Jeans">Jeans</a>
+    <a href="/?category=Jackets">Jackets</a>
+    <a href="/?category=T-Shirts">T-Shirts</a>
+    <a href="/?category=Smart Watch">Smart Watch</a>
+    <a href="/?category=Speaker">Speaker</a>
+    <a href="/?category=Charger">Charger</a>
+</div>
+
+<hr>
+
+<h2>Featured Products</h2>
+
+<div class="products-grid">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        {% if product.image %}
+            <a href="{% url 'product_detail' product.id %}">
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}"
+                     width="200">
+            </a>
+        {% endif %}
+
+        <h3>{{ product.name }}</h3>
+
+        <h2>₹{{ product.price }}</h2>
+
+        <p>Selected Category: {{ request.GET.category }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button type="button">
+                🛒 Add To Cart
+            </button>
+        </a>
+
+        <a href="{% url 'add_to_wishlist' product.id %}">
+            <button type="button">
+                ❤️ Wishlist
+            </button>
+        </a>
+
+        <a href="{% url 'product_detail' product.id %}">
+            <button type="button">
+                👀 View Details
+            </button>
+        </a>
+
+    </div>
+
+    {% empty %}
+
+        <h3>No products found.</h3>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+

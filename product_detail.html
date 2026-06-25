@@ -1,0 +1,139 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .detail-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            gap: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        .detail-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .detail-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+        }
+
+        .detail-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .detail-info h1 {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: green;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .category {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-right: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: #ff9f00;
+        }
+
+        .buy-btn {
+            background: #fb641b;
+        }
+
+        .back-btn {
+            background: #2874f0;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="detail-container">
+
+    <div class="detail-image">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+
+    <div class="detail-info">
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="price">
+            ₹{{ product.price }}
+        </div>
+
+        <div class="category">
+            <strong>Category:</strong>
+            {{ product.category }}
+        </div>
+
+        <div class="description">
+            {{ product.description }}
+        </div>
+
+        <a href="{% url 'add_to_cart' product.id %}" class="btn cart-btn">
+            🛒 Add To Cart
+        </a>
+
+        <a href="{% url 'checkout' %}" class="btn buy-btn">
+            ⚡ Buy Now
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'home' %}" class="btn back-btn">
+            ⬅ Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
